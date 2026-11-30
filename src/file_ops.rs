@@ -17,3 +17,6 @@ pub fn directory_exists(path: &str) -> bool {
 pub fn read_text(path: &str) -> io::Result<String> {
     fs::read_to_string(path)
 }
+pub fn write_text(path: &str, content: &str) -> io::Result<()> {
+    fs::write(path, content)
+}
