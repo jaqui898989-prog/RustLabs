@@ -34,3 +34,6 @@ pub fn count_lines(path: &str) -> io::Result<usize> {
 pub fn count_words(path: &str) -> io::Result<usize> {
     Ok(fs::read_to_string(path)?.split_whitespace().count())
 }
+pub fn count_characters(path: &str) -> io::Result<usize> {
+    Ok(fs::read_to_string(path)?.chars().count())
+}
