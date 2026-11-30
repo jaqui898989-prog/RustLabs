@@ -1,3 +1,1 @@
-fn main() {
-    println!("Hello, world!");
-}
+use clap::Parser; #[derive(Parser)] struct Cli { #[arg(long)] status: bool } fn main() { let cli = Cli::parse(); if cli.status { println!("RustLabs is running"); } else { println!("Welcome to RustLabs"); } }
