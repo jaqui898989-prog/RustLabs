@@ -28,3 +28,6 @@ pub fn append_text(path: &str, content: &str) -> io::Result<()> {
         .open(path)?;
     file.write_all(content.as_bytes())
 }
+pub fn count_lines(path: &str) -> io::Result<usize> {
+    Ok(fs::read_to_string(path)?.lines().count())
+}
