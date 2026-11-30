@@ -32,3 +32,4 @@ fn main() {
         println!("Welcome to RustLabs");
     }
 }
+pub mod file_ops;
