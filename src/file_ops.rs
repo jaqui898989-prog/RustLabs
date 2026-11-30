@@ -5,3 +5,6 @@ pub fn copy_file(source: &str, destination: &str) -> io::Result<u64> {
 pub fn move_file(source: &str, destination: &str) -> io::Result<()> {
     fs::rename(source, destination)
 }
+pub fn create_directory(path: &str) -> io::Result<()> {
+    fs::create_dir_all(path)
+}
