@@ -14,3 +14,6 @@ mod tests {
         assert!(size("Cargo.toml").unwrap() > 0);
     }
 }
+pub fn modified_time(path: &str) -> io::Result<std::time::SystemTime> {
+    fs::metadata(path)?.modified()
+}
