@@ -2,3 +2,15 @@ use std::{fs, io};
 pub fn size(path: &str) -> io::Result<u64> {
     Ok(fs::metadata(path)?.len())
 }
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn missing_file_returns_error() {
+        assert!(size("nonexistent_file_123.txt").is_err());
+    }
+    #[test]
+    fn existing_file_has_size() {
+        assert!(size("Cargo.toml").unwrap() > 0);
+    }
+}
