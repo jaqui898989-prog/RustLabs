@@ -2,3 +2,6 @@ use std::{fs, io};
 pub fn copy_file(source: &str, destination: &str) -> io::Result<u64> {
     fs::copy(source, destination)
 }
+pub fn move_file(source: &str, destination: &str) -> io::Result<()> {
+    fs::rename(source, destination)
+}
