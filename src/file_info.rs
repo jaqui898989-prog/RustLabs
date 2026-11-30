@@ -20,3 +20,6 @@ pub fn modified_time(path: &str) -> io::Result<std::time::SystemTime> {
 pub fn creation_time(path: &str) -> io::Result<std::time::SystemTime> {
     fs::metadata(path)?.created()
 }
+pub fn is_readonly(path: &str) -> io::Result<bool> {
+    Ok(fs::metadata(path)?.permissions().readonly())
+}
