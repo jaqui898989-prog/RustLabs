@@ -8,3 +8,6 @@ pub fn move_file(source: &str, destination: &str) -> io::Result<()> {
 pub fn create_directory(path: &str) -> io::Result<()> {
     fs::create_dir_all(path)
 }
+pub fn file_exists(path: &str) -> bool {
+    std::path::Path::new(path).is_file()
+}
