@@ -11,3 +11,6 @@ pub fn create_directory(path: &str) -> io::Result<()> {
 pub fn file_exists(path: &str) -> bool {
     std::path::Path::new(path).is_file()
 }
+pub fn directory_exists(path: &str) -> bool {
+    std::path::Path::new(path).is_dir()
+}
