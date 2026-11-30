@@ -31,3 +31,6 @@ pub fn append_text(path: &str, content: &str) -> io::Result<()> {
 pub fn count_lines(path: &str) -> io::Result<usize> {
     Ok(fs::read_to_string(path)?.lines().count())
 }
+pub fn count_words(path: &str) -> io::Result<usize> {
+    Ok(fs::read_to_string(path)?.split_whitespace().count())
+}
