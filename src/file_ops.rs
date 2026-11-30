@@ -65,3 +65,9 @@ pub fn directory_size(path: &str) -> io::Result<u64> {
     }
     Ok(total)
 }
+pub fn file_extension(path: &str) -> Option<String> {
+    std::path::Path::new(path)
+        .extension()
+        .and_then(|ext| ext.to_str())
+        .map(String::from)
+}
