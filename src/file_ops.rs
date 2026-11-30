@@ -77,3 +77,6 @@ pub fn file_name(path: &str) -> Option<String> {
         .and_then(|name| name.to_str())
         .map(String::from)
 }
+pub fn parent_directory(path: &str) -> Option<std::path::PathBuf> {
+    std::path::Path::new(path).parent().map(|p| p.to_path_buf())
+}
