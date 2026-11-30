@@ -44,3 +44,14 @@ pub fn search_text(path: &str, query: &str) -> io::Result<Vec<String>> {
         .map(String::from)
         .collect())
 }
+pub fn find_files(path: &str, extension: &str) -> Vec<std::path::PathBuf> {
+    walkdir::WalkDir::new(path)
+        .into_iter()
+        .filter_map(Result::ok)
+        .filter(|e| {
+            e.file_type().is_file()
+                && e.path().extension().and_then(|x| x.to_str()) == Some(extension)
+        })
+        .map(|e| e.into_path())
+        .collect()
+}
