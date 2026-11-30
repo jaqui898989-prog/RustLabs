@@ -71,3 +71,9 @@ pub fn file_extension(path: &str) -> Option<String> {
         .and_then(|ext| ext.to_str())
         .map(String::from)
 }
+pub fn file_name(path: &str) -> Option<String> {
+    std::path::Path::new(path)
+        .file_name()
+        .and_then(|name| name.to_str())
+        .map(String::from)
+}
