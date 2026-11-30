@@ -20,3 +20,11 @@ pub fn read_text(path: &str) -> io::Result<String> {
 pub fn write_text(path: &str, content: &str) -> io::Result<()> {
     fs::write(path, content)
 }
+pub fn append_text(path: &str, content: &str) -> io::Result<()> {
+    use std::io::Write;
+    let mut file = fs::OpenOptions::new()
+        .create(true)
+        .append(true)
+        .open(path)?;
+    file.write_all(content.as_bytes())
+}
