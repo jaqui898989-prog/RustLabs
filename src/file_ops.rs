@@ -14,3 +14,6 @@ pub fn file_exists(path: &str) -> bool {
 pub fn directory_exists(path: &str) -> bool {
     std::path::Path::new(path).is_dir()
 }
+pub fn read_text(path: &str) -> io::Result<String> {
+    fs::read_to_string(path)
+}
