@@ -55,3 +55,13 @@ pub fn find_files(path: &str, extension: &str) -> Vec<std::path::PathBuf> {
         .map(|e| e.into_path())
         .collect()
 }
+pub fn directory_size(path: &str) -> io::Result<u64> {
+    let mut total = 0;
+    for entry in walkdir::WalkDir::new(path) {
+        let entry = entry.map_err(io::Error::other)?;
+        if entry.file_type().is_file() {
+            total += fs::metadata(entry.path())?.len();
+        }
+    }
+    Ok(total)
+}
