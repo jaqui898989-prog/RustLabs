@@ -80,3 +80,6 @@ pub fn file_name(path: &str) -> Option<String> {
 pub fn parent_directory(path: &str) -> Option<std::path::PathBuf> {
     std::path::Path::new(path).parent().map(|p| p.to_path_buf())
 }
+pub fn absolute_path(path: &str) -> io::Result<std::path::PathBuf> {
+    fs::canonicalize(path)
+}
