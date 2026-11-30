@@ -37,3 +37,10 @@ pub fn count_words(path: &str) -> io::Result<usize> {
 pub fn count_characters(path: &str) -> io::Result<usize> {
     Ok(fs::read_to_string(path)?.chars().count())
 }
+pub fn search_text(path: &str, query: &str) -> io::Result<Vec<String>> {
+    Ok(fs::read_to_string(path)?
+        .lines()
+        .filter(|line| line.contains(query))
+        .map(String::from)
+        .collect())
+}
