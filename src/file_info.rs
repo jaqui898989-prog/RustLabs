@@ -17,3 +17,6 @@ mod tests {
 pub fn modified_time(path: &str) -> io::Result<std::time::SystemTime> {
     fs::metadata(path)?.modified()
 }
+pub fn creation_time(path: &str) -> io::Result<std::time::SystemTime> {
+    fs::metadata(path)?.created()
+}
